@@ -1,259 +1,335 @@
-# REPLAY — Guia de design inspirado no macOS e Liquid Glass
+# REPLAY — Design Guide
 
-> **Objetivo:** orientar a evolução do REPLAY para uma biblioteca pessoal de jogos com acabamento premium, linguagem visual inspirada no macOS e uso seletivo de Liquid Glass — sem transformar o produto em uma cópia literal de aplicativos da Apple.
+> **Purpose:** define the visual and interaction direction for REPLAY, a premium personal game library for the desktop web.
 >
-> **Pesquisa revisada em:** 5 de dezembro de 2026.  
-> **Plataforma considerada:** aplicação web desktop, executada principalmente em navegadores modernos.
+> **Status:** design specification
+> **Last reviewed:** 5 December 2026
+> **Primary platform:** modern desktop browsers
 
 ---
 
-## 1. Direção visual
+## 1. Intent
 
-O REPLAY deve parecer uma biblioteca pessoal de mídia, não um launcher gamer nem um dashboard SaaS. A referência combina:
+REPLAY should feel as calm and intentional as a personal media library, not as a gaming launcher or a SaaS dashboard.
 
-- **macOS Tahoe:** materiais, navegação, toolbars, profundidade e comportamento de janela.
-- **Apple Music:** organização de biblioteca, capas, metadados e hierarquia de conteúdo.
-- **Finder e Ajustes do Sistema:** navegação lateral, densidade, alinhamento e controles discretos.
-- **Identidade própria do REPLAY:** paleta neutra, azul funcional e foco nas coleções pessoais.
+The experience combines:
 
-A regra mais importante é preservar a hierarquia entre **conteúdo** e **controles**. As capas dos jogos são o conteúdo principal; sidebar e toolbar são camadas funcionais.
+- **macOS Tahoe:** navigation, materials, depth and desktop-window behavior
+- **Apple Music:** collection organization, cover-led hierarchy and metadata
+- **Finder:** sidebar structure, density and predictable selection
+- **System Settings:** restrained controls and clear grouping
+- **REPLAY:** a neutral, content-first identity that belongs to the player
 
-### Estado atual do REPLAY
+The primary hierarchy is fixed:
 
-![Captura atual da interface REPLAY](assets/replay-current-ui.png)
+1. Game artwork
+2. Collection and game titles
+3. Navigation and tools
+4. Decorative and transient surfaces
 
-A interface já possui uma estrutura funcional: navegação lateral, filtros, grade de jogos e metadados. O trabalho de refinamento deve se concentrar na linguagem dos componentes, tipografia, espaçamento, superfícies e estados — não em reconstruir tudo sem necessidade.
+### The current interface
 
-### Conceito visual gerado anteriormente
+![Current REPLAY interface](assets/replay-current-ui.png)
 
-![Mockup conceitual REPLAY](assets/replay-concept.png)
+The existing interface already establishes a useful structure. Refine hierarchy, surfaces, typography, spacing and states before restructuring the product.
 
-Use esse mockup como referência de composição e hierarquia, não como especificação literal. A próxima versão deve preservar o caráter de biblioteca pessoal e evitar excesso de elementos decorativos.
+### Concept reference
 
----
+![REPLAY concept](assets/replay-concept.png)
 
-## 2. Referências visuais oficiais
-
-### 2.1 Apple Music no macOS Tahoe
-
-A captura oficial mostra como uma sidebar e uma toolbar podem coexistir com uma área de conteúdo dominada pelas capas. É a referência mais útil para a organização da biblioteca.
-
-![Apple Music no macOS Tahoe](https://www.apple.com/newsroom/images/2025/06/macos-tahoe-26-makes-the-mac-more-capable-productive-and-intelligent-than-ever/article/Apple-WWDC25-macOS-Tahoe-26-Apple-Music-250609_big.jpg.large.jpg)
-
-Fonte: [Apple — macOS Tahoe 26](https://www.apple.com/br/newsroom/2025/06/macos-tahoe-26-makes-the-mac-more-capable-productive-and-intelligent-than-ever/).
-
-### 2.2 App Jogos da Apple
-
-É uma referência de produto especialmente relevante porque também organiza jogos. Observe a navegação, a hierarquia da página inicial e a presença das capas. **Não** copie sua direção de arte vermelha ou o foco promocional: o REPLAY deve continuar sendo uma coleção pessoal, neutra e centrada na biblioteca.
-
-![App Jogos da Apple no macOS Tahoe](https://www.apple.com/newsroom/images/2025/06/macos-tahoe-26-makes-the-mac-more-capable-productive-and-intelligent-than-ever/article/Apple-WWDC25-macOS-Tahoe-26-gaming-Assassins-Creed-Shadows-250609_big.jpg.large.jpg)
-
-Fonte: [Apple — macOS Tahoe 26](https://www.apple.com/br/newsroom/2025/06/macos-tahoe-26-makes-the-mac-more-capable-productive-and-intelligent-than-ever/).
-
-### 2.3 Apple Design Resources — UI Kit macOS 27
-
-O kit oficial é a principal fonte para estudar estrutura, nomenclatura, componentes e estados de interface. Em 23 de junho de 2026, a Apple anunciou os kits de design para macOS 27 em Figma e Sketch, incluindo atualizações de Liquid Glass, mais estados de componentes, melhorias de redimensionamento e Dark Mode para macOS.
-
-![Thumbnail oficial do UI Kit macOS 27](https://developer.apple.com/design/resources/images/thumbnails/Thumbnail-UIKit-macOS27_2x.png)
-
-- [Apple Design Resources — baixar UI Kit macOS 27](https://developer.apple.com/design/resources/)
-- [Anúncio da Apple sobre os Design Kits para macOS 27](https://developer.apple.com/news/?id=e2lxw9l1)
-
-### 2.4 Referência de princípios Liquid Glass
-
-![Liquid Glass no macOS — Finder](https://storage.ghost.io/c/25/31/25312b2a-2d5b-4d01-ba92-e6755efc202c/content/images/2025/06/Screenshot-2025-06-09-at-19.03.32%402x.png)
-
-Imagem de referência publicada por [Birchtree](https://birchtree.me/blog/everyone-says-they-want-opinionated-design-until-they-get-it/). Use somente como inspiração visual. Para as regras de uso, prevalecem as diretrizes oficiais da Apple descritas a seguir.
+Use the concept as a reference for composition and visual order. It is not a literal target or a reason to add more visual effects.
 
 ---
 
-## 3. O que Liquid Glass significa — e o que não significa
+## 2. Design principles
 
-A Apple descreve Liquid Glass como um material translúcido que reflete e refrata elementos do ambiente, adaptando sua aparência ao conteúdo e ao contexto. No macOS, ele aparece principalmente em elementos de navegação e controle, como barras laterais e toolbars.
+### 2.1 Defer to the collection
 
-**Regra essencial da Apple:** Liquid Glass forma uma camada funcional distinta para controles e navegação, acima da camada de conteúdo. A Apple recomenda não aplicar Liquid Glass na camada de conteúdo; superfícies convencionais devem estruturar o conteúdo. A exceção são controles transitórios dentro do conteúdo, quando o material ajuda a indicar interação.
+Artwork carries most of the emotional weight. Keep backgrounds quiet and avoid ornament that competes with a cover.
 
-### Aplicação no REPLAY
+### 2.2 Make hierarchy inevitable
 
-| Região | Diretriz | Material recomendado |
-|---|---|---|
-| Toolbar principal | Pode flutuar visualmente sobre a biblioteca | Liquid Glass sutil |
-| Sidebar | Pode usar translucidez controlada e separação da área de conteúdo | Liquid Glass sutil |
-| Menus e popovers | Material mais evidente, pois são superfícies temporárias | Liquid Glass / fallback opaco |
-| Campo de busca | Controle compacto, legível e com foco claro | Superfície neutra; vidro apenas se fizer sentido no contexto |
-| Cards de jogos | Capas e títulos devem permanecer nítidos | Superfície normal, sem vidro |
-| Área principal | Deve priorizar leitura e capas | Fundo opaco ou material padrão |
-| Painel de detalhes | Conteúdo e notas precisam de contraste estável | Superfície normal |
+A user should understand where they are, what is selected and what can be acted on without scanning for labels or decoration.
 
-**Evitar:** blur em todos os cards, transparência generalizada, brilho decorativo, reflexos falsos, bordas luminosas e grandes painéis translúcidos sem função.
+### 2.3 Use familiar desktop behavior
 
-Referências oficiais:
+Preserve stable navigation, predictable selection, conventional menus and clear keyboard focus. Do not simulate macOS window chrome inside a browser.
 
-- [Human Interface Guidelines — Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
-- [WWDC25 — Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/)
-- [Apple — introdução ao novo design de software](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/)
+### 2.4 Favor precision over personality
+
+Small differences in alignment, spacing and type can have more impact than a visible visual effect. Use the identity to create consistency, not novelty.
+
+### 2.5 Add material only when it explains structure
+
+A glass-like surface may clarify a toolbar or temporary panel. It must not be used because a screen feels empty.
 
 ---
 
-## 4. Skills para o agente de programação
+## 3. Information architecture
 
-### 4.1 `frontend-design` — Anthropic
+The main library should follow one stable mental model:
 
-**Papel:** direção estética, composição e implementação de interfaces com identidade visual deliberada, evitando layouts genéricos.
-
-Repositório e skill:
-
-- [SKILL.md — frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design/skills/frontend-design)
-- [README do plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design)
-
-Instalação pelo Skills CLI:
-
-```bash
-npx skills add anthropics/claude-plugins-official --skill frontend-design
-```
-
-Use para criar ou reformular componentes com uma direção visual coerente. Não trate essa skill como fonte oficial de regras Apple; ela orienta o processo criativo.
-
-### 4.2 `web-design-guidelines` — Vercel
-
-**Papel:** revisão de qualidade da interface web, com regras de acessibilidade, foco, formulários, animação, tipografia, imagens, UX e desempenho.
-
-- [Repositório oficial](https://github.com/vercel-labs/agent-skills)
-- [Guia Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)
-
-Instalação:
-
-```bash
-npx skills add vercel-labs/agent-skills --skill web-design-guidelines
-```
-
-Use depois da implementação para auditar a qualidade. Ela não define a estética Apple; verifica boas práticas de interface web.
-
-### Combinação recomendada
-
-| Skill | Quando usar |
+| Area | Responsibility |
 |---|---|
-| `frontend-design` | Criar e refinar a linguagem visual |
-| `web-design-guidelines` | Revisar a implementação e corrigir problemas de UX, acessibilidade e consistência |
+| Sidebar | Top-level destinations and collections |
+| Toolbar | Contextual search and library actions |
+| Collection header | Scope, title and primary sorting controls |
+| Grid or list | Game discovery and selection |
+| Detail view | Metadata, notes and game-specific actions |
+| Popovers and menus | Temporary, contextual operations |
+
+Keep navigation names short and descriptive. Avoid nested sidebars, promotional cards and unrelated analytics in the collection view.
 
 ---
 
-## 5. Ferramentas
+## 4. Surfaces and materials
 
-### 5.1 Figma + Apple Design Resources
+### Surface roles
 
-Use o UI Kit oficial de macOS 27 como referência de componentes, nomenclatura, variantes e estados. Crie uma página de biblioteca com os elementos do REPLAY e centralize os tokens.
+| Surface | Recommended treatment |
+|---|---|
+| Main canvas | Opaque or minimally textured neutral background |
+| Sidebar | Quiet background with clear separation |
+| Toolbar | Compact functional control, optionally translucent |
+| Game cards | Clear, stable and consistent |
+| Popovers and menus | Temporary elevated surfaces |
+| Detail panel | Stable content surface with strong contrast |
+| Dialog | Scrim plus an intentionally focused elevated panel |
 
-- [Apple Design Resources](https://developer.apple.com/design/resources/)
-- [Figma](https://www.figma.com/)
-- [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/)
+### Liquid Glass
 
-O conector do Figma no ChatGPT pode ser conectado para trabalhar com designs diretamente na conversa. A conexão depende da autorização da conta do usuário.
+Use Liquid Glass only as a functional layer above content.
 
-### 5.2 SF Symbols — referência de iconografia
+**Suitable:**
 
-- [SF Symbols](https://developer.apple.com/sf-symbols/)
-- [SF Symbols nas Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/sf-symbols)
+- Toolbar
+- Sidebar
+- Menus
+- Popovers
+- Transient controls over artwork or the library
 
-Use como referência para peso, escala, alinhamento e consistência dos ícones. Para produção web, escolha uma biblioteca com licença adequada ou crie símbolos próprios. **Não use SF Symbols como logo, ícone de marca ou elemento de trademark do REPLAY**; a Apple impõe restrições específicas para esse uso.
+**Unsuitable:**
 
-### 5.3 Playwright — testes visuais
+- Game covers
+- Permanent cards
+- Personal notes
+- Large panels of primary content
+- Decorative backgrounds
 
-- [Visual comparisons](https://playwright.dev/docs/test-snapshots)
+CSS blur is an approximation. It does not provide the optical properties of native macOS materials. An opaque fallback is required, and transparency must remain optional for users who prefer reduced transparency.
 
-Permite registrar screenshots de referência e comparar versões futuras. Execute no mesmo sistema, navegador, versão e ambiente para evitar ruído de renderização.
+Avoid:
 
-Exemplo:
-
-```ts
-import { test, expect } from '@playwright/test';
-
-test('REPLAY library visual', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('http://localhost:3000');
-  await expect(page).toHaveScreenshot('replay-library.png');
-});
-```
-
-### 5.4 axe-core — acessibilidade
-
-- [axe-core](https://github.com/dequelabs/axe-core)
-- [Playwright Accessibility Testing](https://playwright.dev/docs/accessibility-testing)
-
-Use testes automatizados para identificar problemas como contraste, nomes acessíveis ausentes e estrutura semântica inadequada. A auditoria automatizada não substitui a revisão manual.
+- Blur on every card
+- Decorative borders or glow
+- Transparency in every surface
+- Large translucent containers
+- Reflections that imply native hardware or optical behavior
 
 ---
 
-## 6. Princípios visuais específicos do REPLAY
+## 5. Color
 
-### 6.1 Paleta
-
-Paleta sugerida para começar. **Estes valores são tokens propostos para o REPLAY, não valores oficiais da Apple.** Ajuste-os por comparação visual e teste de contraste.
+The palette begins neutral. Blue is an action and state color, not a surface color.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--background` | `#F5F5F7` | `#1C1C1E` |
-| `--surface` | `#FFFFFF` | `#252527` |
-| `--surface-elevated` | `#F0F0F2` | `#303033` |
-| `--text-primary` | `#1D1D1F` | `#F5F5F7` |
-| `--text-secondary` | `#6E6E73` | `#A1A1A6` |
-| `--separator` | `#D8D8DC` | `#414145` |
-| `--accent` | `#007AFF` | `#0A84FF` |
+| `--replay-background` | `#F5F5F7` | `#1C1C1E` |
+| `--replay-sidebar` | `#EAEAED` | `#202124` |
+| `--replay-surface` | `#FFFFFF` | `#252527` |
+| `--replay-surface-secondary` | `#F0F0F2` | `#303033` |
+| `--replay-text-primary` | `#1D1D1F` | `#F5F5F7` |
+| `--replay-text-secondary` | `#6E6E73` | `#A1A1A6` |
+| `--replay-separator` | `#D8D8DC` | `#414145` |
+| `--replay-accent` | `#007AFF` | `#0A84FF` |
 
-Regras:
+These values are proposed REPLAY tokens, not Apple brand values.
 
-- Azul somente para ação primária, seleção, foco e estados funcionais.
-- Não usar azul como cor dominante.
-- Não usar neon, glow ou gradientes decorativos.
-- Evitar preto absoluto em todas as superfícies ao mesmo tempo.
-- Garantir contraste em estados normais, selecionados, hover e foco.
+### Color rules
 
-### 6.2 Tipografia
+- Reserve blue for selection, focus and primary action
+- Use neutral text for metadata and secondary copy
+- Keep destructive actions red only in context
+- Avoid neon, purple, gold, glow and decorative gradients
+- Do not make every dark surface pure black
+- Test normal, hover, pressed, selected, disabled and focus states
 
-Use a fonte do sistema como primeira opção:
+---
+
+## 6. Typography
+
+Use the native system font stack as the primary implementation.
 
 ```css
 font-family:
   -apple-system,
   BlinkMacSystemFont,
   "Segoe UI",
+  Helvetica,
+  Arial,
   sans-serif;
 ```
 
-Crie uma escala tipográfica pequena e consistente para títulos, corpo, descrições e metadados. Evite muitos pesos, caixa alta excessiva e textos secundários com contraste insuficiente.
+### Type scale
 
-### 6.3 Layout e espaçamento
+| Role | Light role | Suggested size |
+|---|---|---|
+| Collection title | Large title | 28–32 px |
+| Section title | Title 2/3 | 20–22 px |
+| Game title | Headline | 14–16 px |
+| Body | Body | 14–15 px |
+| Metadata | Secondary | 12–13 px |
+| Control | Control text | 13–14 px |
 
-- Use espaço negativo para separar grupos, não caixas e bordas em excesso.
-- Preserve alinhamentos consistentes entre sidebar, toolbar, cabeçalhos e grade.
-- Mantenha a densidade de conteúdo confortável em janelas desktop.
-- Use uma grade consistente para as capas; não altere aleatoriamente largura, proporção e espaçamento.
-- Mostre metadados secundários em tamanho e contraste menores, sem torná-los ilegíveis.
-- Evite botões grandes e coloridos quando um controle compacto resolver a ação.
-- Não transforme cada área em um card arredondado.
+The scale may use fewer levels in implementation. Never create a new size for a one-off heading.
 
-### 6.4 Comportamento desktop
+### Typography rules
 
-- Priorize teclado e mouse/trackpad.
-- Implemente atalhos coerentes para busca, navegação e ações frequentes.
-- Dê suporte a redimensionamento da janela e diferentes proporções de tela.
-- Use menus, popovers e toolbars com agrupamentos consistentes.
-- Não coloque controles de janela falsos dentro de uma página web. Se o REPLAY for empacotado em Electron/Tauri, avalie a integração com a moldura nativa.
-- Não remova a barra do navegador nem simule uma janela do macOS dentro do conteúdo da página.
+- Prefer regular and semibold weights
+- Use sentence case
+- Avoid large amounts of bold text
+- Keep line-height consistent within each text role
+- Do not rely on small text and low contrast for hierarchy
+- Truncate metadata only after preserving at least the game title
 
 ---
 
-## 7. Liquid Glass na web: implementação aproximada
+## 7. Layout and spacing
 
-CSS consegue simular translucidez e desfoque, mas não reproduz integralmente as propriedades ópticas, a refração dinâmica, os reflexos e a adaptação contextual dos materiais nativos da Apple. Trate isto como **aproximação visual**, não como implementação nativa de Liquid Glass.
+Use a small, predictable spacing scale.
 
-Exemplo inicial de material discreto:
+```css
+--replay-space-1: 4px;
+--replay-space-2: 8px;
+--replay-space-3: 12px;
+--replay-space-4: 16px;
+--replay-space-5: 20px;
+--replay-space-6: 24px;
+--replay-space-8: 32px;
+```
+
+### Layout rules
+
+- Let spacing establish groups before adding a border
+- Align sidebar labels, toolbar controls, headers and grid starts
+- Keep cover ratios consistent inside a view
+- Use a defined grid, not a collection of individual widths
+- Preserve comfortable density in desktop windows
+- Keep controls compact and grouped by purpose
+- Avoid turning every section into a rounded card
+- Use separators only where they improve orientation
+
+---
+
+## 8. Components
+
+### Sidebar
+
+- One clear selected state
+- Small, familiar icons or compact text, never both by default
+- Stable destinations above collections
+- Collection names may truncate with a tooltip or accessible label
+- Use separators sparingly
+
+### Toolbar
+
+- Group search and primary actions logically
+- Keep controls visually compact
+- Make current sorting and filtering state explicit
+- Avoid a toolbar that becomes taller than the content hierarchy
+
+### Search
+
+- Search should feel immediate and predictable
+- Preserve the query and provide a clear reset action
+- Show useful empty states instead of a blank grid
+- Support keyboard focus and Escape behavior
+
+### Game card
+
+- Artwork is the dominant element
+- Preserve consistent cover ratios
+- Keep title and one or two relevant metadata lines close to the cover
+- Selection should be visible without obscuring the artwork
+- Do not apply blur, transparency or decorative shadows to every card
+
+### Detail view
+
+- Begin with the cover and identity of the game
+- Group technical metadata into scannable sections
+- Keep notes and personal information quiet but readable
+- Make primary action clear and secondary actions compact
+
+### Menus and popovers
+
+- Prefer native or native-like behavior
+- Use stable ordering and familiar separators
+- Keep rows compact
+- Avoid nested popovers where a side panel or dialog is clearer
+
+---
+
+## 9. Interaction and motion
+
+### Selection
+
+- Selection must be visible in text, shape and state, not by color alone
+- Show focus independently from selection
+- Never rely on a hover state to expose essential controls
+
+### Motion
+
+- Use motion to show position or relationship
+- Keep common transitions near 150–200 ms
+- Prefer opacity and transform over layout-heavy animation
+- Respect `prefers-reduced-motion`
+- Do not animate scroll position or content solely for decoration
+
+### Keyboard
+
+Prioritize:
+
+- Search shortcut
+- Sidebar navigation
+- Grid navigation
+- Open and close detail views
+- Clear selection
+- Menus and popovers
+- Visible two-state focus
+
+Keyboard focus must never depend on mouse hover.
+
+---
+
+## 10. States
+
+Every component should define:
+
+| State | Requirement |
+|---|---|
+| Default | Stable and discoverable |
+| Hover | Clear but restrained |
+| Pressed | Immediate and physical |
+| Selected | Distinct in shape and/or icon, plus color |
+| Focus | Visible contrast and predictable outline |
+| Disabled | Legible enough to understand, clearly unavailable |
+| Loading | Stable layout and minimal motion |
+| Empty | Explain what to do next |
+| Error | Identify the issue and provide recovery |
+
+Empty collections and search results are part of the product, not edge cases.
+
+---
+
+## 11. Liquid Glass on the web
+
+Example of a restrained, fallback-safe material:
 
 ```css
 .replay-glass {
   background: rgba(248, 248, 250, 0.76);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.48);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.04),
@@ -273,155 +349,142 @@ Exemplo inicial de material discreto:
   }
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  .replay-glass {
+    background: #F1F1F3;
+  }
+}
+
+@media (prefers-color-scheme: dark) and
+       (prefers-reduced-transparency: reduce) {
+  .replay-glass {
+    background: #252527;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .replay-glass,
   .replay-glass * {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
   }
 }
 ```
 
-Implemente também uma opção de acessibilidade para reduzir transparência, trocando o material por uma superfície opaca. Não dependa exclusivamente de uma media query de suporte irregular entre navegadores.
-
-**Onde experimentar:** toolbar, sidebar, menus e popovers.  
-**Onde evitar:** capas, cards, notas pessoais, área principal e painéis permanentes de conteúdo.
+Prefer an app setting for reducing transparency where possible. Do not rely only on CSS support detection or a browser-specific media query.
 
 ---
 
-## 8. Guardrails permanentes (`AGENTS.md`)
+## 12. Accessibility
 
-Adicione o arquivo abaixo à raiz do repositório para que o agente tenha as regras disponíveis em todo trabalho futuro.
+Accessibility is part of the visual system, not a final audit.
 
-```md
-# REPLAY — Design Guardrails
+Required checks:
 
-## Design intent
-REPLAY is a premium personal game library for desktop.
-It should feel calm, precise, content-first and at home
-in the macOS ecosystem, while maintaining its own identity.
+- Text contrast in light and dark appearances
+- Visible keyboard focus
+- Accessible names for icon-only controls
+- Semantic headings and landmarks
+- Keyboard-operable menus and dialogs
+- Trapping and restoring focus for modal surfaces
+- Reduced motion
+- Reduced transparency
+- Zoom and enlarged text
+- Stable layouts with long localized strings
 
-Use macOS Tahoe, Apple Music, Finder and System Settings
-as design references. Do not copy an Apple app literally.
-Do not produce a generic SaaS dashboard or gaming launcher.
-
-## Liquid Glass
-- Use Liquid Glass only for functional navigation and controls.
-- Suitable areas: toolbar, sidebar, menus, popovers and transient controls.
-- Keep game covers, game cards, notes and main content surfaces clear.
-- Never add blur or transparency just for decoration.
-- Keep contrast and text legibility stable over changing backgrounds.
-- Provide opaque fallbacks and a reduced-transparency option.
-- Treat CSS blur as an approximation, not native Liquid Glass.
-
-## Color
-- Use neutral black, white and gray surfaces.
-- Reserve blue for primary actions, selection and focus.
-- Do not use neon, cyan, purple, gold, orange or decorative gradients.
-- Avoid making every dark surface pure black.
-- Maintain accessible contrast in all interaction states.
-
-## Typography
-- Prefer the native system font stack.
-- Define and reuse a restrained type scale.
-- Keep metadata discreet but readable.
-- Avoid arbitrary font weights, all-caps labels and inconsistent line heights.
-
-## Layout
-- Prefer generous, intentional spacing.
-- Keep sidebar, toolbar, headings and game grid aligned.
-- Use consistent card ratios and grid gaps.
-- Use separators sparingly; do not outline every component.
-- Avoid turning every component into a rounded card.
-- Keep controls compact and group toolbar actions logically.
-
-## Desktop behavior
-- Prioritize keyboard and pointer interaction.
-- Support window resizing and sensible desktop breakpoints.
-- Implement clear keyboard focus states and shortcuts where appropriate.
-- Do not fake macOS window chrome inside a browser page.
-- Preserve the existing app architecture and functionality.
-
-## Implementation discipline
-- Inspect the existing code before changing it.
-- Reuse existing components and dependencies where sensible.
-- Centralize color, spacing, radius, shadow and material tokens.
-- Do not add dependencies without a concrete need.
-- Support light and dark appearances.
-- Respect reduced-motion preferences and offer reduced transparency.
-
-## Visual QA — required before completion
-1. Run the application and inspect the rendered UI.
-2. Capture screenshots at 1440x900 and a narrower desktop size.
-3. Review both light and dark appearances.
-4. Check typography, alignment, spacing and grid consistency.
-5. Check hover, selected, focus, disabled and empty states.
-6. Test keyboard navigation and accessibility.
-7. Compare screenshots against approved baselines.
-8. Fix visible regressions and repeat the review.
-9. Never claim visual completion based only on source-code inspection.
-```
+Automated tools identify defects; they do not replace manual review.
 
 ---
 
-## 9. Fluxo de trabalho recomendado
+## 13. Implementation rules
 
-1. **Referência:** baixar o UI Kit macOS 27 e estudar materiais, toolbars, sidebars, menus, campos e estados.
-2. **Auditoria do app:** revisar a interface e os componentes existentes antes de alterar a arquitetura.
-3. **Tokens:** criar um sistema único de cores, tipografia, espaçamento, raios, sombras e materiais.
-4. **Componentes:** refinar sidebar, toolbar, busca, filtros, cartões de jogos e painel de detalhes.
-5. **Liquid Glass:** aplicar apenas às superfícies funcionais apropriadas, com fallback opaco.
-6. **Acessibilidade:** validar contraste, foco, teclado, redução de movimento e redução de transparência.
-7. **Regressão visual:** registrar screenshots com Playwright e comparar mudanças no mesmo ambiente.
-8. **Polimento:** ajustar microespaçamentos, alinhamentos, estados vazios, hover e transições.
-
-### Checklist de aceite
-
-- [ ] A biblioteca continua sendo o foco visual principal.
-- [ ] Sidebar e toolbar são discretas e coerentes.
-- [ ] Liquid Glass aparece apenas onde tem função clara.
-- [ ] As capas não recebem blur nem vidro decorativo.
-- [ ] O azul aparece em poucos estados funcionais.
-- [ ] Light Mode e Dark Mode possuem hierarquia equivalente.
-- [ ] Busca, filtros e ações têm estados de foco e teclado.
-- [ ] O layout funciona ao redimensionar a janela.
-- [ ] Contraste e legibilidade foram verificados.
-- [ ] Screenshots foram comparados com uma baseline aprovada.
+- Inspect existing code before changing components
+- Reuse components and dependencies when they are appropriate
+- Centralize color, spacing, radius, shadow and material tokens
+- Support light and dark appearances
+- Keep tokens semantic, not component-specific
+- Preserve existing behavior while refining appearance
+- Do not add dependencies without a concrete use
+- Never fake a native window chrome inside the browser
+- Integrate native window behavior only when the app is actually packaged
 
 ---
 
-## 10. Fontes e links de referência
+## 14. Visual QA
 
-### Apple — fontes primárias
+Approval requires rendered UI, not source inspection.
 
-1. [Apple Design Resources — UI Kits, macOS 27](https://developer.apple.com/design/resources/)
-2. [Apple Developer — anúncio dos kits de design macOS 27, 23/06/2026](https://developer.apple.com/news/?id=e2lxw9l1)
-3. [Human Interface Guidelines — Designing for macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos/)
-4. [Human Interface Guidelines — Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
-5. [Human Interface Guidelines — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
-6. [Human Interface Guidelines — Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)
-7. [Human Interface Guidelines — Color](https://developer.apple.com/design/human-interface-guidelines/color)
-8. [Human Interface Guidelines — Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
-9. [SF Symbols — Apple Developer](https://developer.apple.com/sf-symbols/)
-10. [WWDC25 — Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/)
-11. [Apple Newsroom — macOS Tahoe 26](https://www.apple.com/br/newsroom/2025/06/macos-tahoe-26-makes-the-mac-more-capable-productive-and-intelligent-than-ever/)
-12. [Apple Support — novidades do macOS Tahoe](https://support.apple.com/pt-br/122868)
+Test:
 
-### Skills e ferramentas
+1. 1440 × 900 desktop viewport
+2. A narrower desktop viewport
+3. Window and sidebar resizing
+4. Light appearance
+5. Dark appearance
+6. Empty, loading and error states
+7. Hover, pressed, selected, disabled and focus states
+8. Keyboard navigation
+9. Long titles and localized copy
+10. Reduced motion and reduced transparency
 
-13. [Anthropic — frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design)
-14. [Vercel — agent-skills](https://github.com/vercel-labs/agent-skills)
-15. [Vercel — Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)
-16. [Playwright — visual comparisons](https://playwright.dev/docs/test-snapshots)
-17. [Playwright — accessibility testing](https://playwright.dev/docs/accessibility-testing)
-18. [axe-core](https://github.com/dequelabs/axe-core)
-19. [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/)
+Capture screenshots in the same browser, environment and scale. Compare against approved baselines. Fix visual regressions and repeat the review.
 
 ---
 
-## Conclusão
+## 15. Recommended workflow
 
-A maior mudança de qualidade para o REPLAY não virá de adicionar blur em todos os lugares. Virá de acertar a hierarquia entre conteúdo e controles, espaçamento, tipografia, materiais, estados de interação e consistência dos componentes.
+1. Audit the existing interface
+2. Establish semantic design tokens
+3. Refine the sidebar and toolbar
+4. Improve search and collection controls
+5. Standardize game cards and detail views
+6. Apply Liquid Glass only to functional surfaces
+7. Add or verify interaction states
+8. Run accessibility checks
+9. Capture and compare visual baselines
+10. Complete the polish pass
 
-**Direção final:** Apple Music para a lógica da biblioteca, macOS Tahoe para navegação e materiais, e identidade própria para o REPLAY.
+### Acceptance checklist
+
+- [ ] Library artwork remains visually dominant
+- [ ] Sidebar and toolbar are quiet and structurally clear
+- [ ] Blue is used only for meaningful action or state
+- [ ] Cards and detail surfaces remain stable
+- [ ] Liquid Glass has a clear functional role
+- [ ] Light and dark appearances feel equally designed
+- [ ] Keyboard focus and selection are unambiguous
+- [ ] Empty and loading states preserve layout
+- [ ] The layout adapts predictably to resizing
+- [ ] Contrast and text legibility are verified
+- [ ] Screenshots are compared to approved baselines
+
+---
+
+## 16. Reference sources
+
+### Apple primary sources
+
+- [Apple — macOS and macOS Tahoe](https://www.apple.com/macos/)
+- [Apple Developer — Design Resources](https://developer.apple.com/design/resources/)
+- [Human Interface Guidelines — Designing for macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos/)
+- [Human Interface Guidelines — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
+- [Human Interface Guidelines — Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
+- [Human Interface Guidelines — Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)
+- [Human Interface Guidelines — Color](https://developer.apple.com/design/human-interface-guidelines/color)
+- [Human Interface Guidelines — Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
+- [Human Interface Guidelines — SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols)
+- [WWDC25 — Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/)
+
+### Implementation and QA
+
+- [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots)
+- [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing)
+- [axe-core](https://github.com/dequelabs/axe-core)
+- [Anthropic frontend-design skill](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design)
+- [Vercel agent skills](https://github.com/vercel-labs/agent-skills)
+- [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)
+
+---
+
+## Final direction
+
+Use Apple Music for library organization, macOS for navigation and desktop behavior, and the HIG for visual and interaction discipline. REPLAY earns its identity through restraint, precision and a clear priority: the games remain the center of the experience.
