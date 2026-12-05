@@ -1,84 +1,122 @@
-# REPLAY Design
+<div align="center">
 
-**Design direction for a calm, premium personal game library for macOS.**
+# REPLAY
 
-REPLAY should feel familiar at first glance and distinctive in execution. It combines the clarity of Apple Music, the structure of Finder and the restrained material language of macOS without copying an Apple application literally.
+### A personal game library, designed with intention.
 
-![Current REPLAY interface](replay-apple-design/assets/replay-current-ui.png)
+Quiet surfaces. Precise hierarchy. Your collection at the center.
 
-## Product principle
+[Design Guide](replay-apple-design/replay-apple-design.md) · [Guardrails](replay-apple-design/AGENTS.md) · [Assets](replay-apple-design/assets/)
 
-The game library is the product.
+</div>
 
-Every surface, control and motion should help people discover, organize and open their games with confidence. Navigation and tools support the collection; they never compete with the covers or become the visual identity.
+<p align="center">
+  <img src="replay-apple-design/assets/replay-concept.png" alt="REPLAY design concept" width="100%">
+</p>
 
-## Visual north star
+<br>
 
-> Personal, precise, quiet and content-first.
+## Built around the collection
 
-| Principle | REPLAY expression |
-|---|---|
-| Clarity | Strong hierarchy, clear labels and predictable states |
-| Deference | Neutral surfaces let game artwork remain dominant |
-| Precision | Consistent alignment, spacing, typography and control sizes |
-| Familiarity | macOS-inspired behavior, grouping and interaction patterns |
-| Identity | A restrained palette and editorial treatment unique to REPLAY |
+REPLAY is not a launcher or a dashboard. It is a calm, personal place for games—designed to feel natural on macOS, with familiar structure and a restrained visual language.
 
-## Core references
+The experience brings together:
 
-- **Apple Music:** library organization, cover-led hierarchy and metadata
-- **Finder:** sidebar structure, list density and multi-selection
-- **System Settings:** calm surfaces, settings grouping and control proportion
-- **macOS:** desktop behavior, window resizing, toolbars and native expectations
+| Apple Music | macOS | Finder |
+|:---:|:---:|:---:|
+| Cover-led organization | Familiar desktop behavior | Clear navigation |
 
-These references inform the quality bar. They are not templates to replicate.
+<br>
 
-## Design at a glance
+<div align="center">
 
-### Keep clear
+**Personal. Precise. Quiet. Content-first.**
 
-- Main library and collection views
-- Game covers and artwork
-- Titles, metadata and personal notes
-- Permanent content panels
+</div>
 
-### Use Liquid Glass sparingly
+<br>
 
-Liquid Glass belongs to functional navigation and transient controls, such as a toolbar, sidebar, menu or popover. It should not be applied to every card, used as decoration or allowed to reduce text legibility.
+## The principles
 
-CSS blur can approximate the effect on the web. It is not native Liquid Glass.
+<table>
+  <tr>
+    <td width="50%">
+      <h3>Defer to the game</h3>
+      Artwork leads. Neutral surfaces support. Controls stay compact and secondary.
+    </td>
+    <td width="50%">
+      <h3>Make hierarchy inevitable</h3>
+      Location, selection and available actions should be understood at a glance.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>Use familiar behavior</h3>
+      Predictable selection, stable navigation and clear keyboard focus come first.
+    </td>
+    <td width="50%">
+      <h3>Add material with purpose</h3>
+      Liquid Glass clarifies functional surfaces. It never becomes decoration.
+    </td>
+  </tr>
+</table>
 
-### Maintain identity
+<br>
 
-- Neutral surfaces by default
-- Blue only for selection, focus and meaningful action
-- Compact controls instead of oversized CTAs
-- Deliberate whitespace instead of decorative containers
-- Consistent cover ratios and grid spacing
+## Interface
 
-## Documentation
+<p align="center">
+  <img src="replay-apple-design/assets/replay-current-ui.png" alt="Current REPLAY interface" width="100%">
+</p>
 
-- [Read the complete design guide](replay-apple-design/replay-apple-design.md)
-- [Review the design guardrails](replay-apple-design/AGENTS.md)
+The existing interface provides a strong foundation. The design system refines its hierarchy, spacing, typography and states without losing the product's identity.
 
-The complete guide covers visual direction, typography, layout, components, interaction states, Liquid Glass, implementation tokens, accessibility and visual QA.
+<br>
 
-## Working assets
+## Design language
 
-| Asset | Purpose |
-|---|---|
-| [Replay current UI](replay-apple-design/assets/replay-current-ui.png) | Interface state to refine |
-| [Replay concept](replay-apple-design/assets/replay-concept.png) | Composition and hierarchy reference |
+| Color | Typography | Layout |
+|:---|:---|:---|
+| Neutral surfaces with blue reserved for meaningful action and state. | Native system typography with a small, restrained type scale. | Consistent grids, deliberate spacing and aligned desktop controls. |
+
+| Materials | States | Accessibility |
+|:---|:---|:---|
+| Translucency limited to navigation and transient controls. | Default, focus, hover, pressed, selected, disabled, loading and empty states. | Contrast, keyboard use, reduced motion and reduced transparency. |
+
+<br>
+
+## Working documents
+
+<table>
+  <tr>
+    <td width="50%">
+      <h3><a href="replay-apple-design/replay-apple-design.md">Design Guide</a></h3>
+      Visual direction, information architecture, components, interaction, implementation and visual QA.
+    </td>
+    <td width="50%">
+      <h3><a href="replay-apple-design/AGENTS.md">Design Guardrails</a></h3>
+      Permanent rules for implementation, polish and future design work.
+    </td>
+  </tr>
+</table>
+
+<br>
 
 ## Quality bar
 
-Before a design is considered complete:
+- [ ] The collection remains the visual focus
+- [ ] Light and dark appearances feel equally intentional
+- [ ] Typography, spacing and alignment are consistent
+- [ ] Controls are compact and grouped by purpose
+- [ ] Liquid Glass has a clear functional role
+- [ ] Keyboard focus and interaction states are unambiguous
+- [ ] Empty, loading and error states preserve the layout
+- [ ] The interface is checked at real desktop viewport sizes
 
-- [ ] The library remains the primary visual focus
-- [ ] Typography, spacing and alignment feel deliberate
-- [ ] Controls are compact and consistent
-- [ ] Light and dark appearances have equivalent clarity
-- [ ] Focus, hover, selected, disabled and empty states are designed
-- [ ] Keyboard navigation and contrast are verified
-- [ ] Liquid Glass is used only when it has a functional purpose
-- [ ] Changes are compared visually at approved viewport sizes
+<br>
+
+<div align="center">
+
+**Apple Music for the library. macOS for the behavior. REPLAY for the identity.**
+
+</div>
