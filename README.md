@@ -97,13 +97,17 @@ keyboard navigation stays visible and the experience adapts to window resizing.
 
 <table>
   <tr>
-    <td valign="top" width="50%">
+    <td valign="top" width="33%">
       <strong><a href="replay-apple-design/replay-apple-design.md">Design guide</a></strong><br><br>
       Visual principles, information architecture, components, typography, materials and visual QA.
     </td>
-    <td valign="top" width="50%">
+    <td valign="top" width="33%">
       <strong><a href="replay-apple-design/AGENTS.md">Design guardrails</a></strong><br><br>
       Permanent rules for implementation, accessibility and future design work.
+    </td>
+    <td valign="top" width="33%">
+      <strong><a href=".agents/skills/replay-native-build/SKILL.md">Native build skill</a></strong><br><br>
+      Reproducible Android, Linux and Windows build steps with troubleshooting.
     </td>
   </tr>
 </table>
